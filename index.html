@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overnight Market Pulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Global Markets Monitor</p>
+        <h1>Track the overnight stories that can reshape the trading day.</h1>
+        <p class="hero-text">
+          Curate the topics you care about, scan the biggest developments across regions, then
+          press <strong>Analyse</strong> for AI-generated market impact and trading watchpoints.
+        </p>
+      </div>
+      <div class="hero-summary">
+        <div class="summary-chip">
+          <span>Coverage</span>
+          <strong>Asia, Europe, US Futures</strong>
+        </div>
+        <div class="summary-chip">
+          <span>Modes</span>
+          <strong>Analyse, Chat, Synthesis</strong>
+        </div>
+        <div class="summary-chip">
+          <span>Designed for</span>
+          <strong>PMs, traders, analysts</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel control-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">1. Choose Topics</p>
+            <h2>Build your overnight watchlist</h2>
+          </div>
+          <button id="resetTopics" class="ghost-button" type="button">Reset</button>
+        </div>
+        <div id="topicFilters" class="topic-grid" aria-label="News topics"></div>
+
+        <div class="panel-heading compact">
+          <div>
+            <p class="section-label">2. Scan Headlines</p>
+            <h2>Impact-ranked news feed</h2>
+          </div>
+          <div class="toggle-group" role="tablist" aria-label="News feed views">
+            <button class="toggle-button active" type="button" data-view="all">All</button>
+            <button class="toggle-button" type="button" data-view="high">High impact</button>
+          </div>
+        </div>
+        <div id="newsFeed" class="news-feed"></div>
+      </section>
+
+      <section class="panel intelligence-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">3. AI Workspace</p>
+            <h2>Analyse, ask, and synthesise</h2>
+          </div>
+          <button id="analyseButton" class="primary-button" type="button">Analyse</button>
+        </div>
+
+        <div class="insight-actions">
+          <button id="synthesisButton" class="secondary-button" type="button">Build Morning Brief</button>
+          <button id="focusButton" class="ghost-button" type="button">Highlight Cross-Market Risks</button>
+        </div>
+
+        <section class="analysis-surface">
+          <div class="surface-card">
+            <div class="surface-header">
+              <h3>AI Analysis</h3>
+              <span id="analysisStatus" class="surface-tag">Waiting for analysis</span>
+            </div>
+            <div id="analysisOutput" class="surface-body muted">
+              Select one or more topics and press <strong>Analyse</strong> to generate market impact,
+              likely sector reactions, and what to watch into the open.
+            </div>
+          </div>
+
+          <div class="surface-card synthesis-card">
+            <div class="surface-header">
+              <h3>Synthesis Board</h3>
+              <span class="surface-tag accent">Signal condenser</span>
+            </div>
+            <div id="synthesisOutput" class="surface-body muted">
+              Use <strong>Build Morning Brief</strong> to compress the feed into a concise narrative:
+              what happened, why it matters, and what deserves follow-up after the open.
+            </div>
+          </div>
+        </section>
+
+        <section class="chat-shell">
+          <div class="surface-header">
+            <h3>Chat with AI</h3>
+            <span class="surface-tag">Context-aware</span>
+          </div>
+          <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+          <form id="chatForm" class="chat-form">
+            <label class="sr-only" for="chatInput">Ask about the overnight news</label>
+            <input
+              id="chatInput"
+              name="chatInput"
+              type="text"
+              placeholder="Ask about the overnight read-through, risks, or positioning..."
+              autocomplete="off"
+            >
+            <button class="primary-button" type="submit">Send</button>
+          </form>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
